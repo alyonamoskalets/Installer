@@ -1,0 +1,10 @@
+.dev/
+*.dev.*
+*.exe
+*.msi
+*.zip
+*.url
+*.html
+ru/
+vlcrc
+_trash_/

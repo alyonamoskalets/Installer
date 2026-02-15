@@ -1,0 +1,11 @@
+{
+    "Paths": {
+        "WorkingDirectory": {
+            "Parent": "C:/temp",
+            "Apps": "C:/temp/apps",
+            "Modules": "C:/temp/modules",
+            "Regional": "C:/temp/modules/regional"
+        },
+        "TempDirectory": "C:/temp/_trash_"
+    }
+}

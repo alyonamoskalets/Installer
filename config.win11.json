@@ -1,0 +1,7 @@
+{
+    "region": "lv",
+    "apps": {
+        "list": ["vcredist", "7zip", "java", "bandizip", "vlc", "sumatrapdf", "notepad", "chrome", "audacity", "onlyoffice", "anydesk"],
+        "language": "en"
+    }
+}
