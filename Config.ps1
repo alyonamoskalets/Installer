@@ -10,7 +10,9 @@ if ([int](Get-ItemProperty "Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Wind
 $settings = (Get-Content "settings.json" | ConvertFrom-Json)
 $modules_dir = ($settings.Paths.WorkingDirectory.Modules).Replace("/","\")
 $regional_dir = ($settings.Paths.WorkingDirectory.Regional).Replace("/","\")
-$region = (Get-Content "config.win${win_version}.json" | ConvertFrom-Json).region
+$config = (Get-Content "config.win${win_version}.json" | ConvertFrom-Json)
+$region = $config.region
+$services_list = $config.services.disabled
 
 #Check admin rights
 & "${modules_dir}\Check_admin_rights.ps1"
@@ -171,6 +173,10 @@ $features = Get-WindowsOptionalFeature -Online | Select-Object FeatureName,State
 Write-Host "INFO: Configuring system drive..." -Foreground Magenta
 Disable-ScheduledTask -TaskPath "\Microsoft\Windows\Defrag\" -TaskName "ScheduledDefrag" | Out-Null
 manage-bde -off C:
+
+##########
+Write-Host "INFO: Configuring system services..." -Foreground Magenta
+$services_list | ForEach-Object { & "${modules_dir}\Disable_services.ps1" -Name "$_" -Log $false }
 
 ##########
 Read-Host ("Pause")

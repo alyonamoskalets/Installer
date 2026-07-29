@@ -3,5 +3,8 @@
     "apps": {
         "list": ["vcredist", "7zip", "java", "bandizip", "vlc", "sumatrapdf", "notepad", "chrome", "audacity", "onlyoffice", "classicshell", "vcd", "greenshot", "anydesk"],
         "language": "en"
+    },
+    "services": {
+        "disabled": ["UsoSvc", "wuauserv", "ONLYOFFICE Update Service", "edgeupdate", "edgeupdatem"]
     }
 }
